@@ -176,8 +176,11 @@ test("helper validates requests and queues one current-video save", async () => 
     assert.equal(duplicateSave.status, 202);
 
     const savedFiles = await waitFor(async () => {
-      const files = await fsp.readdir(fixture.desktopDir);
-      return files.includes("Café fixture.mp4") ? files : null;
+      const files = (await fsp.readdir(fixture.desktopDir)).map((name) => name.normalize("NFC"));
+      // The copy is visible before the separate placeholder cleanup finishes.
+      return files.includes("Café fixture.mp4") && !files.includes("Café fixture.mp4.download")
+        ? files
+        : null;
     }, `Desktop save did not finish: ${fixture.stderr()}`, 15000);
 
     assert.deepEqual(savedFiles, ["Café fixture.mp4"]);
@@ -200,7 +203,8 @@ test("helper validates requests and queues one current-video save", async () => 
       jsRuntimeIndex >= 0,
       "a slow yt-dlp capability check must still enable JavaScript runtimes"
     );
-    assert.match(downloadInvocation[jsRuntimeIndex + 1], /^(node|bun):/);
+    assert.match(downloadInvocation[jsRuntimeIndex + 1], /^node:/);
+    assert.equal(downloadInvocation.lastIndexOf("--js-runtimes"), jsRuntimeIndex);
 
     const downloadUrl = new URL("/download", fixture.origin);
     downloadUrl.searchParams.set("url", videoUrl);

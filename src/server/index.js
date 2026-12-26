@@ -503,27 +503,22 @@ function resolveRuntimePath(command, candidates) {
 
 function resolveJavaScriptRuntimes() {
   return cacheGet("jsRuntimes", () => {
-    const runtimes = [];
     const nodePath = resolveRuntimePath("node", [
       path.join(BUNDLED_BIN_DIR, "node"),
       "/opt/homebrew/bin/node",
       "/usr/local/bin/node"
     ]);
+    if (nodePath) {
+      return [`node:${nodePath}`];
+    }
+
     const bunPath = resolveRuntimePath("bun", [
       path.join(BUNDLED_BIN_DIR, "bun"),
       "/opt/homebrew/bin/bun",
       "/usr/local/bin/bun"
     ]);
 
-    if (nodePath) {
-      runtimes.push(`node:${nodePath}`);
-    }
-
-    if (bunPath) {
-      runtimes.push(`bun:${bunPath}`);
-    }
-
-    return runtimes;
+    return bunPath ? [`bun:${bunPath}`] : [];
   });
 }
 

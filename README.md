@@ -33,7 +33,7 @@ Each drag starts a background save request and returns immediately. Drag several
 - macOS 13 or newer
 - Helium or a Chromium-based browser that can load unpacked extensions
 
-The packaged app bundles the helper, `yt-dlp`, and a JavaScript runtime. Release builds also include `ffmpeg` when a usable binary is available at build time. If `ffmpeg` cannot run on a user's Mac, ytdlpgrab falls back to combined MP4 streams.
+The packaged app bundles the helper, `yt-dlp`, and Node.js. Release builds also include `ffmpeg` when a usable binary is available at build time. If `ffmpeg` cannot run on a user's Mac, ytdlpgrab falls back to combined MP4 streams.
 
 ## Install From Release
 
@@ -55,7 +55,7 @@ If macOS blocks the app because it is unsigned, Control-click `YTDLPGrab.app`, c
 
 ## Developer Requirements
 
-- Node.js 18 or newer
+- Node.js 22 or newer
 - Xcode Command Line Tools with `swiftc`
 - `ffmpeg` if you want release builds to include it
 
@@ -107,6 +107,13 @@ The install script replaces `/Applications/YTDLPGrab.app` if it already exists.
 
 ## Build Release Artifacts
 
+For an Apple Silicon release, install the pinned tools in a clean checkout. This downloads Node.js and yt-dlp, verifies their checksums, builds FFmpeg and FFprobe for macOS 13+, and replaces the local `src/bin/yt-dlp`.
+
+```sh
+bash src/scripts/prepare-release-tools.sh
+export PATH="$PWD/build/release-tools/bin:$PATH"
+```
+
 Build the DMG and extension zip:
 
 ```sh
@@ -116,8 +123,8 @@ npm run package:release
 This creates:
 
 ```sh
-YTDLPGrab-0.1.7-arm64.dmg
-ytdlpgrab-extension-0.1.7.zip
+YTDLPGrab-0.1.8-arm64.dmg
+ytdlpgrab-extension-0.1.8.zip
 ```
 
 `npm run package:dmg` builds only the DMG. `npm run package:extension` builds only the extension zip.

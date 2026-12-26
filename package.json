@@ -1,7 +1,7 @@
 {
   "name": "ytdlpgrab",
-  "version": "0.1.7",
-  "buildNumber": 8,
+  "version": "0.1.8",
+  "buildNumber": 9,
   "description": "Drag YouTube thumbnails or titles out of Chrome and let a local helper save video or audio files.",
   "license": "MIT",
   "repository": {
@@ -14,7 +14,7 @@
   "homepage": "https://github.com/danialbka/ytdlpgrab#readme",
   "scripts": {
     "start": "node src/server/index.js",
-    "check": "node --check src/server/index.js && node --check src/extension/content.js && node --check src/extension/background.js && node --check src/extension/popup.js && bash -n src/scripts/*.sh && bash src/scripts/check-version-sync.sh",
+    "check": "node --check src/server/index.js && node --check src/extension/content.js && node --check src/extension/background.js && node --check src/extension/popup.js && for file in src/scripts/*.sh; do bash -n \"$file\" || exit 1; done && bash src/scripts/check-version-sync.sh",
     "test": "node --test tests/*.test.js",
     "dev:popup-harness": "node tests/browser/popup-harness-server.js",
     "build:mac-app": "bash src/scripts/build-mac-app.sh",
@@ -28,6 +28,6 @@
     "uninstall:launch-agent": "bash src/scripts/uninstall-launch-agent.sh"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   }
 }

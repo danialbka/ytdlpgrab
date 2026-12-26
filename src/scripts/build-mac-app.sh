@@ -206,10 +206,9 @@ if [[ -x "$SRC_DIR/bin/yt-dlp" ]]; then
   chmod +x "$RESOURCES_DIR/bin/yt-dlp"
 fi
 
-copy_command_if_available bun bun
-if [[ ! -x "$RESOURCES_DIR/bin/bun" ]]; then
-  copy_command_if_available node node
-fi
+# Use the same Node executable for the server and yt-dlp's JavaScript challenges.
+node -e 'if (Number(process.versions.node.split(".")[0]) < 22) throw Error("Node.js 22+ required")'
+copy_command_if_available node node
 copy_command_if_available ffmpeg ffmpeg
 copy_command_if_available ffprobe ffprobe
 

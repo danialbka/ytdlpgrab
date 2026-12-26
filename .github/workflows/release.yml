@@ -1,0 +1,54 @@
+name: Release YTDLPGrab
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release-macos
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Release YTDLPGrab '))
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare verified release tools
+        run: |
+          bash src/scripts/prepare-release-tools.sh
+          echo "$PWD/build/release-tools/bin" >> "$GITHUB_PATH"
+      - name: Test and package
+        run: |
+          npm test
+          npm run package:release
+      - name: Verify the packaged tools
+        run: |
+          app=build/macos/YTDLPGrab.app
+          codesign --verify --deep --strict "$app"
+          bin="$app/Contents/Resources/bin"
+          "$bin/node" --check "$app/Contents/Resources/server/index.js"
+          "$bin/yt-dlp" --version
+          "$bin/ffmpeg" -v error -f lavfi -i sine=duration=0.25 -c:a aac "$RUNNER_TEMP/test.m4a"
+          "$bin/ffprobe" -v error -show_streams "$RUNNER_TEMP/test.m4a" | grep '^codec_name=aac$'
+          {
+            echo 'Refreshes the bundled downloader, JavaScript runtime and media tools for Apple Silicon.'
+            echo
+            echo "- yt-dlp $("$bin/yt-dlp" --version)"
+            echo "- Node.js $("$bin/node" --version)"
+            echo "- FFmpeg and FFprobe $("$bin/ffmpeg" -version | awk 'NR == 1 {print $3}')"
+            echo
+            echo 'Install the DMG from the YT menu or download it below. Unzip the extension and reload it at chrome://extensions.'
+          } > "$RUNNER_TEMP/notes.md"
+      - name: Publish both packages together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          gh release create "v$version" "YTDLPGrab-$version-arm64.dmg" "ytdlpgrab-extension-$version.zip" \
+            --target "$GITHUB_SHA" --title "YTDLPGrab v$version" --notes-file "$RUNNER_TEMP/notes.md"
