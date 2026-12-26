@@ -37,9 +37,9 @@ jobs:
           "$bin/ffmpeg" -v error -f lavfi -i sine=duration=0.25 -c:a aac "$RUNNER_TEMP/test.m4a"
           "$bin/ffprobe" -v error -show_streams "$RUNNER_TEMP/test.m4a" | grep '^codec_name=aac$'
           {
-            echo 'Refreshes the bundled downloader, JavaScript runtime and media tools for Apple Silicon.'
+            echo 'Bundles the stable release of yt-dlp for Apple Silicon.'
             echo
-            echo "- yt-dlp $("$bin/yt-dlp" --version)"
+            echo "- yt-dlp stable $("$bin/yt-dlp" --version)"
             echo "- Node.js $("$bin/node" --version)"
             echo "- FFmpeg and FFprobe $("$bin/ffmpeg" -version | awk 'NR == 1 {print $3}')"
             echo

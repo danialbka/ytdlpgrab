@@ -1,7 +1,7 @@
 {
   "name": "ytdlpgrab",
-  "version": "0.1.8",
-  "buildNumber": 9,
+  "version": "0.1.9",
+  "buildNumber": 10,
   "description": "Drag YouTube thumbnails or titles out of Chrome and let a local helper save video or audio files.",
   "license": "MIT",
   "repository": {
@@ -22,7 +22,7 @@
     "package:extension": "bash src/scripts/package-extension.sh",
     "package:dmg": "bash src/scripts/build-dmg.sh",
     "package:release": "bash src/scripts/package-release.sh",
-    "install:yt-dlp": "bash src/scripts/install-yt-dlp-nightly.sh",
+    "install:yt-dlp": "bash src/scripts/install-yt-dlp-stable.sh",
     "install:yt-dlp:pip": "bash src/scripts/install-yt-dlp-local.sh",
     "install:launch-agent": "bash src/scripts/install-launch-agent.sh",
     "uninstall:launch-agent": "bash src/scripts/uninstall-launch-agent.sh"

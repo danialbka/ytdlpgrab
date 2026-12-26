@@ -25,8 +25,8 @@ tar -xzf node.tar.gz --strip-components=1 -C "$TOOLS"
 export PATH="$TOOLS/bin:$PATH"
 node --version
 
-download https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.12.22.232701/yt-dlp_macos yt-dlp \
-  4644e988fec3fd28ecfa35ecce5de937f970897a6d0c74b078218e39ff24407a
+download https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_macos yt-dlp \
+  1f5896e8d8f6a29c97ce1b9831923284cbe852d086a52b9d7286065e5bbed619
 install -m 755 yt-dlp "$ROOT/src/bin/yt-dlp"
 "$ROOT/src/bin/yt-dlp" --version
 

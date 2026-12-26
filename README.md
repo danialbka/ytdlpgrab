@@ -67,7 +67,7 @@ brew install ffmpeg
 
 ## Install Media Downloader
 
-ytdlpgrab can use either the official `yt-dlp` nightly binary or a local Python package install. The nightly binary is the simplest path for the menu-bar app:
+ytdlpgrab can use either the latest stable `yt-dlp` binary or a local Python package install. The stable binary is the simplest path for the menu-bar app:
 
 ```sh
 npm run install:yt-dlp
@@ -107,7 +107,7 @@ The install script replaces `/Applications/YTDLPGrab.app` if it already exists.
 
 ## Build Release Artifacts
 
-For an Apple Silicon release, install the pinned tools in a clean checkout. This downloads Node.js and yt-dlp, verifies their checksums, builds FFmpeg and FFprobe for macOS 13+, and replaces the local `src/bin/yt-dlp`.
+For an Apple Silicon release, install the pinned tools in a clean checkout. This downloads Node.js and the pinned stable release of yt-dlp, verifies their checksums, builds FFmpeg and FFprobe for macOS 13+, and replaces the local `src/bin/yt-dlp`.
 
 ```sh
 bash src/scripts/prepare-release-tools.sh
@@ -123,8 +123,8 @@ npm run package:release
 This creates:
 
 ```sh
-YTDLPGrab-0.1.8-arm64.dmg
-ytdlpgrab-extension-0.1.8.zip
+YTDLPGrab-0.1.9-arm64.dmg
+ytdlpgrab-extension-0.1.9.zip
 ```
 
 `npm run package:dmg` builds only the DMG. `npm run package:extension` builds only the extension zip.
@@ -231,7 +231,7 @@ The helper looks for `YT_DLP_PATH`, then `src/bin/yt-dlp`, then `.venv`, then co
 - The selected format prefers H.264 MP4 video plus AAC/M4A audio at or below the chosen quality, then falls back through `yt-dlp` best formats and remuxes to MP4.
 - Audio mode prefers AAC/M4A audio and uses `ffmpeg` to extract M4A when available.
 - Quality caps are applied to future downloads and cached separately.
-- YouTube changes often break older downloader builds. Run `npm run install:yt-dlp` to refresh the bundled nightly binary.
+- YouTube changes often break older downloader builds. Run `npm run install:yt-dlp` to download the latest stable binary for your next build.
 - Use this only for content you have rights to download and in compliance with the sites you use.
 
 ## License

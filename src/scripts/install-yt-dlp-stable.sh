@@ -5,7 +5,7 @@ umask 022
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BIN_DIR="$ROOT/src/bin"
 TARGET="$BIN_DIR/yt-dlp"
-API_URL="https://api.github.com/repos/yt-dlp/yt-dlp-nightly-builds/releases/latest"
+API_URL="https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest"
 
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64|Darwin-aarch64)
@@ -50,7 +50,7 @@ TMP_FILE="$(mktemp)"
 SUMS_FILE="$(mktemp)"
 trap 'rm -f "$TMP_FILE" "$SUMS_FILE"' EXIT
 
-echo "Downloading yt-dlp nightly $TAG_NAME ($ASSET_NAME)"
+echo "Downloading yt-dlp stable $TAG_NAME ($ASSET_NAME)"
 curl -fsSL --connect-timeout 30 --max-time 120 --user-agent "ytdlpgrab" "$ASSET_URL" -o "$TMP_FILE"
 curl -fsSL --connect-timeout 30 --max-time 120 --user-agent "ytdlpgrab" "$SUMS_URL" -o "$SUMS_FILE"
 
